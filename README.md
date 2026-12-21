@@ -27,32 +27,35 @@ This repository packages a single-file clinical interface for breast cancer stag
 - desktop standalone HTML / GitHub Pages web app
 - mobile standalone HTML
 
-The latest desktop web update is **v1.4.1 (reviewed)**, focused on AJCC 8th edition staging and comprehensive treatment follow-up decision support.
+The latest desktop web update is **v1.5.0**, synchronized with NCCN v4.2026, CSCO 2026, and ASCO 2026, with a redesigned interface and AJCC Version 9 preview.
 
-## What's new in v1.4.1 (reviewed update)
+## What's new in v1.5.0
 
-**Review date:** 2026-06-01
+### Interface Redesign
+- Fully redesigned visual system (design tokens, refined cards, badges, and section styling)
+- One-click **preset scenario chips** to load common clinical cases
+- Collapse/expand all inputs, toast notifications, and a cleaner print/export settings modal
 
-### Clinical Review & Safety
-- Content reviewed against NCCN/CSCO/ASCO 2024-2026 guidelines
-- In-UI audit note with clinical safety disclaimer and review date
-- HER2-low/ultralow correctly framed as treatment-selection markers (not AJCC staging variables)
-- Inconsistency warning when HER2-positive is selected alongside HER2-low/ultralow/0
+### 2026 Guideline Sync
+- Treatment and follow-up content synchronized with **NCCN v4.2026**, **CSCO 2026** (DESTINY-Breast05, INAVO120, TORCHLIGHT), and **ASCO 2026 risk-stratified surveillance** (JCO July 2026)
+- Stage IV / metastatic regimen tables with typical cycles and durations, including brain-metastasis and visceral-crisis pathways
+- Post-neoadjuvant / residual-disease escalation regimens (2026 update)
+- Anti-HER2 / CDK4/6i targeted intensification regimens with strict monarchE/NATALEE eligibility framing
+- TNBC immunotherapy stratified by PD-L1 CPS (≥10 vs 1-9 per CSCO 2026/NMPA) and gBRCA status
+- ESR1-mutant and PIK3CA/AKT1/PTEN-altered later-line options (oral SERD, elacestrant, etc.)
 
-### Treatment Updates
-- HR+/HER2-: added ribociclib adjuvant intensification note alongside CDK4/6 inhibitor pathways
-- ESR1 mutation: vepdegestrant and novel ER degraders direction added
-- HER2+: T-DXd expanded indications for select first-line metastatic, neoadjuvant, and residual disease settings with ILD/pneumonitis monitoring
-- HER2-low/ultralow: T-DXd in HR+/HER2-low/ultralow pretreated advanced settings
-- HR+/HER2- pretreated advanced: dato-DXd as new ADC option
-- TNBC: dato-DXd in PD-1/PD-L1-ineligible metastatic TNBC; PD-L1 unknown now prompts testing rather than defaulting to immunotherapy ineligible
+### Staging Improvements
+- **AJCC Version 9 preview banner** (effective Jan 1, 2027)
+- Bidirectional c/p/yc/yp TNM prefix sync that prevents invalid mixed-prefix combinations
+- ER-low (1%-10%) alert and handling
+- DCIS (Stage 0) management guidance
+- Consistency warnings when a manually selected molecular subtype conflicts with ER/PR/HER2 inputs
 
-### Drug Pool Expansions
-- Added **datopotamab deruxtecan (dato-DXd)** to Chinese and English drug pools
-- Added **vepdegestrant** to endocrine/ER pathway drug pool
-- Retained all prior agents: T-DM1, T-DXd, sacituzumab govitecan, CDK4/6, PARP, PI3K/AKT
+### Follow-up & Safety
+- ASCO 2026 risk-stratified surveillance intensity (low / moderate / high-intensity bands)
+- Bilingual rules-and-boundaries section with clinical safety disclaimers
 
-### Core Features (from v1.4.0)
+### Core Features (carried over from v1.4.x)
 
 #### Staging & Prognostic Classification
 - AJCC 8th anatomic staging (Table 8) with proper handling of T1mi, N1mi, N3, M0(i+)
@@ -117,7 +120,7 @@ Opens at `http://localhost:3000`.
 
 ```bash
 npm run build:win
-# Output: dist/Breast-TNM-Tool-1.4.1.exe
+# Output: dist/Breast-TNM-Tool-1.5.0.exe
 ```
 
 ### Build standalone HTML
@@ -125,20 +128,20 @@ npm run build:win
 ```bash
 npm run build:html
 # Output:
-# dist-html/Breast-TNM-Tool-1.4.1.html
-# dist-html/Breast-TNM-Tool-mobile-1.4.1.html
+# dist-html/Breast-TNM-Tool-1.5.0.html
+# dist-html/Breast-TNM-Tool-mobile-1.5.0.html
 ```
 
 ## Release Automation
 
 - **Push to `main`**: GitHub Actions validates build and uploads workflow artifacts
-- **Push a tag** like `v1.4.1`: automatically builds EXE, generates standalone HTML, creates GitHub Release, uploads all assets
+- **Push a tag** like `v1.5.0`: automatically builds EXE, generates standalone HTML, creates GitHub Release, uploads all assets
 
 Example:
 
 ```bash
-git tag v1.4.1
-git push origin v1.4.1
+git tag v1.5.0
+git push origin v1.5.0
 ```
 
 ## Project Structure

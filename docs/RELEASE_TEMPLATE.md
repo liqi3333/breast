@@ -1,30 +1,30 @@
-# Breast TNM Tool v1.4.1 (reviewed) | 审查更新
+# Breast TNM Tool v1.5.0 | 2026 指南同步 · 界面重构
 
-**Review date / 审查日期:** 2026-06-01
+**Release date / 发布日期:** 2026-12-21
 
-This release updates the **desktop web version** to a clinically reviewed v1.4.1 with NCCN/CSCO/ASCO 2024-2026 treatment indication updates, HER2-low/ultralow boundary clarification, and new drug entries (dato-DXd, vepdegestrant).
+This release redesigns the **desktop web interface** and synchronizes all treatment and follow-up content with **NCCN v4.2026, CSCO 2026, and ASCO 2026 risk-stratified surveillance** (JCO July 2026), plus an AJCC Version 9 preview notice.
 
-本次版本为 **桌面网页版** 的临床审查更新 v1.4.1，包含 NCCN/CSCO/ASCO 2024-2026 治疗适应证更新、HER2-low/ultralow 边界澄清，以及新药物条目（dato-DXd, vepdegestrant）。
+本次版本对**桌面网页界面**进行全面重构，治疗与随访内容同步 **NCCN v4.2026、CSCO 2026 与 ASCO 2026 风险分层随访指南**（JCO 2026 年 7 月），并新增 AJCC 第 9 版预览提示。
 
 ## Highlights | 本版亮点
 
-### Clinical Review & Safety | 临床审查与安全
-- Content reviewed against NCCN/CSCO/ASCO 2024-2026 guidelines
-- In-UI audit note with clinical safety disclaimer and review date
-- HER2-low/ultralow correctly framed as treatment-selection markers (not AJCC staging variables)
-- Inconsistency warning when HER2-positive is selected alongside HER2-low/ultralow/0
+### Interface Redesign | 界面重构
+- New design system: design tokens, refined cards, badges, and section styling
+- One-click preset scenario chips for common clinical cases
+- Collapse/expand all inputs, toast notifications, cleaner export settings modal
 
-### Treatment Indication Updates | 治疗适应证更新
-- HR+/HER2-: ribociclib adjuvant intensification note alongside CDK4/6 inhibitor pathways
-- ESR1 mutation: vepdegestrant and novel ER degraders direction
-- HER2+: T-DXd expanded indications, ILD/pneumonitis monitoring emphasized
-- HER2-low/ultralow: T-DXd in pretreated advanced settings
-- HR+/HER2- pretreated advanced: dato-DXd as new ADC option
-- TNBC: dato-DXd in PD-1/PD-L1-ineligible metastatic TNBC
+### 2026 Guideline Sync | 2026 指南同步
+- Stage IV / metastatic regimen tables with cycles, incl. brain-mets and visceral-crisis pathways
+- Post-neoadjuvant non-pCR / residual-disease escalation regimens (2026 update)
+- Anti-HER2 / CDK4/6i intensification with strict monarchE/NATALEE eligibility (abemaciclib 2y, ribociclib 3y)
+- TNBC immunotherapy stratified by PD-L1 CPS (≥10 vs 1-9, CSCO 2026/NMPA) and gBRCA status
+- ESR1-mutant and PIK3CA/AKT1/PTEN-altered later-line options (oral SERD, elacestrant, etc.)
 
-### Drug Pool | 药物池
-- Added datopotamab deruxtecan (dato-DXd), vepdegestrant
-- All prior agents retained (T-DM1, T-DXd, sacituzumab govitecan, CDK4/6, PARP, PI3K/AKT)
+### Staging & Follow-up | 分期与随访
+- AJCC Version 9 preview banner (effective Jan 1, 2027)
+- Bidirectional c/p/yc/yp TNM prefix sync; invalid mixed prefixes prevented
+- ER-low (1%-10%) alert; DCIS (Stage 0) management guidance
+- ASCO 2026 risk-stratified surveillance intensity bands
 
 ## Download and Usage | 下载与使用
 
@@ -38,10 +38,10 @@ This release updates the **desktop web version** to a clinically reviewed v1.4.1
 
 ## Notes | 注意事项
 
-- The desktop web interface is the primary content update in this release
-- Windows EXE and mobile HTML remain available through the same automated release pipeline
+- The desktop web interface is the primary content update in this release; the mobile HTML is unchanged
+- Windows EXE and mobile HTML are produced by the same automated release pipeline
 - Medical content is for informational use only and does not replace diagnosis, pathology review, or formal clinical decision-making
 
-- 本次以桌面网页界面更新为主
+- 本次以桌面网页界面更新为主，手机版 HTML 保持不变
 - Windows EXE 与手机版 HTML 仍通过同一套自动发布流程提供
 - 本项目内容仅供医学信息参考，不替代临床诊断、病理判断或正式治疗决策

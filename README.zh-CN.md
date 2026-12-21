@@ -29,32 +29,35 @@
 - PC 独立 HTML / GitHub Pages 在线网页版
 - 手机版独立 HTML
 
-本次最新更新为 **v1.4.1（审查更新版）**，核心是 AJCC8 分期与治疗随访决策支持的事实审查与治疗适应证更新。
+本次最新更新为 **v1.5.0**，同步 NCCN v4.2026、CSCO 2026 与 ASCO 2026，界面全面重新设计，并新增 AJCC 第 9 版预览。
 
-## v1.4.1 审查更新亮点
+## v1.5.0 更新亮点
 
-**审查日期：** 2026-06-01
+### 界面重新设计
+- 全新视觉系统（设计令牌、精致卡片、徽章与分节样式）
+- 一键**预设场景**，快速加载常见临床病例
+- 输入区一键折叠/展开、Toast 提示，以及更整洁的打印/导出设置弹窗
 
-### 临床审查与安全
-- 对照 NCCN/CSCO/ASCO 2024-2026 指南进行事实审查
-- 页面内新增审查摘要与临床安全声明
-- HER2-low/ultralow 明确定位为治疗选择标志物（非 AJCC 分期变量）
-- HER2 阳性同时选择 HER2-low/ultralow/0 时新增不一致警告
+### 2026 指南同步
+- 治疗与随访内容同步 **NCCN v4.2026**、**CSCO 2026**（DESTINY-Breast05、INAVO120、TORCHLIGHT）与 **ASCO 2026 风险分层随访**（JCO 2026 年 7 月）
+- IV 期/转移性方案表格，含典型周期与疗程，覆盖脑转移与内脏危象路径
+- 新辅助后/残余病灶强化方案（2026 更新）
+- 抗 HER2 / CDK4/6i 靶向强化方案，严格遵循 monarchE/NATALEE 适用标准
+- TNBC 免疫治疗按 PD-L1 CPS 分层（≥10 与 1-9，依据 CSCO 2026/NMPA）及 gBRCA 状态
+- ESR1 突变与 PIK3CA/AKT1/PTEN 改变的后线选择（口服 SERD、elacestrant 等）
 
-### 治疗适应证更新
-- HR+/HER2-：保留 CDK4/6 抑制剂路径，补充 ribociclib 辅助强化提示
-- ESR1 突变：补充 vepdegestrant 等新型 ER 降解剂方向
-- HER2+：T-DXd 在一线转移性、新辅助/残余病灶场景的适应证提示，强调 ILD/肺炎监测
-- HER2-low/ultralow：T-DXd 在 HR+/HER2-low 或 ultralow 经治晚期场景的提示
-- HR+/HER2- 经治晚期：补充 dato-DXd 作为新 ADC 选择
-- TNBC：dato-DXd 在不适合 PD-1/PD-L1 治疗的转移性 TNBC 场景提示；PD-L1 未知时提示先补检测
+### 分期改进
+- **AJCC 第 9 版预览横幅**（2027 年 1 月 1 日生效）
+- c/p/yc/yp TNM 前缀双向联动，杜绝非法前缀混搭
+- ER 低表达（1%-10%）提醒与处理
+- DCIS（0 期）管理指引
+- 手选分子分型与 ER/PR/HER2 输入冲突时的一致性警告
 
-### 药物池更新
-- 新增 **datopotamab deruxtecan (dato-DXd)** 入中英文药物池
-- 新增 **vepdegestrant** 入内分泌/ER 通路药物池
-- 保留原有 T-DM1、T-DXd、sacituzumab govitecan、CDK4/6、PARP、PI3K/AKT 药物
+### 随访与安全
+- ASCO 2026 风险分层随访强度（低/中/高强度分档）
+- 中英双语“规则与边界”板块及临床安全声明
 
-### 核心功能（自 v1.4.0）
+### 核心功能（沿用自 v1.4.x）
 
 #### 分期与预后
 - AJCC 第 8 版解剖学分期（Table 8），正确处理 T1mi、N1mi、N3、M0(i+)
@@ -126,21 +129,21 @@ npm run build:html
 构建产物：
 
 ```text
-dist/Breast-TNM-Tool-1.4.1.exe
-dist-html/Breast-TNM-Tool-1.4.1.html
-dist-html/Breast-TNM-Tool-mobile-1.4.1.html
+dist/Breast-TNM-Tool-1.5.0.exe
+dist-html/Breast-TNM-Tool-1.5.0.html
+dist-html/Breast-TNM-Tool-mobile-1.5.0.html
 ```
 
 ## 自动发布流程
 
 - 推送到 `main`：自动执行构建检查并上传 EXE + PC HTML + 手机版 HTML artifact
-- 推送形如 `v1.4.1` 的标签：自动构建 Windows x64 便携版 EXE、生成独立 HTML 文件、创建 GitHub Release 并上传全部附件
+- 推送形如 `v1.5.0` 的标签：自动构建 Windows x64 便携版 EXE、生成独立 HTML 文件、创建 GitHub Release 并上传全部附件
 
 示例：
 
 ```bash
-git tag v1.4.1
-git push origin v1.4.1
+git tag v1.5.0
+git push origin v1.5.0
 ```
 
 ## 项目结构
